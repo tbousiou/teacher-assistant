@@ -1,0 +1,73 @@
+{% extends "academics/base_authenticated.html" %}
+
+{% block title %}Classes | Teacher Assistant{% endblock %}
+
+{% block dashboard_content %}
+<div>
+    <header class="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div>
+            <h1 class="text-3xl font-semibold text-ink-900">Classes</h1>
+            <p class="mt-1 text-ink-600">All class groups you manage.</p>
+        </div>
+        <a href="{% url 'academics:classgroup-create' %}" class="btn-primary">New Class Group</a>
+    </header>
+
+    <form method="get" class="mb-6 grid gap-3 rounded-2xl border border-stroke bg-surface p-4 md:grid-cols-[1fr_220px_auto]">
+        <div>
+            <label for="id_q" class="mb-1 block text-sm font-semibold text-ink-900">Search</label>
+            <input id="id_q" name="q" value="{{ q }}" type="text" placeholder="Search by class title"
+                   class="w-full rounded-lg border border-stroke bg-white px-3 py-2 text-ink-900 focus:border-brand-600 focus:outline-none" />
+        </div>
+        <div>
+            <label for="id_color" class="mb-1 block text-sm font-semibold text-ink-900">Color</label>
+            <select id="id_color" name="color" class="w-full rounded-lg border border-stroke bg-white px-3 py-2 text-ink-900 focus:border-brand-600 focus:outline-none">
+                <option value="">All colors</option>
+                {% for color_value, color_label in color_choices %}
+                <option value="{{ color_value }}" {% if selected_color == color_value %}selected{% endif %}>{{ color_label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="flex items-end gap-2">
+            <button type="submit" class="btn-primary">Apply</button>
+            <a href="{% url 'academics:classes' %}" class="btn-secondary">Reset</a>
+        </div>
+    </form>
+
+    {% if classgroups %}
+    <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {% for classgroup in classgroups %}
+        <article class="rounded-2xl border border-stroke bg-surface p-5 shadow-sm">
+            <div class="mb-3 flex items-center gap-2">
+                {% if classgroup.color == 'blue' %}
+                    <span class="inline-block h-2.5 w-2.5 rounded-full bg-blue-500"></span>
+                {% elif classgroup.color == 'green' %}
+                    <span class="inline-block h-2.5 w-2.5 rounded-full bg-green-500"></span>
+                {% elif classgroup.color == 'red' %}
+                    <span class="inline-block h-2.5 w-2.5 rounded-full bg-red-500"></span>
+                {% elif classgroup.color == 'yellow' %}
+                    <span class="inline-block h-2.5 w-2.5 rounded-full bg-yellow-500"></span>
+                {% elif classgroup.color == 'purple' %}
+                    <span class="inline-block h-2.5 w-2.5 rounded-full bg-purple-500"></span>
+                {% else %}
+                    <span class="inline-block h-2.5 w-2.5 rounded-full bg-slate-500"></span>
+                {% endif %}
+                <p class="text-xs font-semibold uppercase tracking-wide text-ink-600">{{ classgroup.get_color_display }}</p>
+            </div>
+            <h2 class="text-xl font-semibold text-ink-900">{{ classgroup.title }}</h2>
+            <p class="mt-2 text-sm text-ink-600">{{ classgroup.student_count }} students</p>
+            <div class="mt-4 flex gap-2">
+                <a href="{% url 'academics:classgroup-edit' classgroup.pk %}" class="btn-secondary text-sm">Edit</a>
+                <a href="{% url 'academics:classgroup-delete' classgroup.pk %}" class="btn-secondary text-sm">Delete</a>
+            </div>
+        </article>
+        {% endfor %}
+    </section>
+    {% else %}
+    <div class="rounded-2xl border border-dashed border-stroke bg-surface p-8 text-center">
+        <h2 class="text-xl font-semibold text-ink-900">No classes yet</h2>
+        <p class="mt-2 text-ink-600">Create your first class group to get started.</p>
+        <a href="{% url 'academics:classgroup-create' %}" class="btn-primary mt-4">Add Class Group</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

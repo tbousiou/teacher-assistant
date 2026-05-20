@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-700: #17304d;
+  --color-brand-600: #1e3a5f;
+  --color-accent-700: #0f766e;
+  --color-accent-100: #ccfbf1;
+  --color-app-bg: #f8fafc;
+  --color-surface: #ffffff;
+  --color-ink-900: #0f172a;
+  --color-ink-600: #475569;
+  --color-success-600: #15803d;
+  --color-warning-700: #b45309;
+  --color-danger-700: #b91c1c;
+  --color-stroke: #e2e8f0;
+
+  --font-heading: "Sora", "Segoe UI", sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-app-bg text-ink-900 font-body;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .container-shell {
+    @apply mx-auto w-full max-w-6xl px-6;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg bg-brand-600 px-5 py-2.5 font-semibold text-white transition hover:bg-brand-700;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-lg border border-stroke bg-surface px-5 py-2.5 font-semibold text-ink-900 transition hover:bg-slate-50;
+  }
+
+  .feature-card {
+    @apply rounded-2xl border border-stroke bg-surface p-6 shadow-sm;
+  }
+}

@@ -1,0 +1,17 @@
+{% extends "academics/base_authenticated.html" %}
+
+{% block title %}Delete Class Group | Teacher Assistant{% endblock %}
+
+{% block dashboard_content %}
+<div class="mx-auto w-full max-w-xl rounded-2xl border border-stroke bg-surface p-6 shadow-sm sm:p-8">
+    <h1 class="text-3xl font-semibold text-ink-900">Delete Class Group</h1>
+    <p class="mt-2 text-ink-600">Are you sure you want to delete <span class="font-semibold text-ink-900">{{ object.title }}</span>?</p>
+    <p class="mt-1 text-sm text-ink-600">This action cannot be undone.</p>
+
+    <form method="post" class="mt-6 flex flex-wrap gap-2">
+        {% csrf_token %}
+        <button type="submit" class="inline-flex items-center justify-center rounded-lg bg-danger-700 px-5 py-2.5 font-semibold text-white transition hover:opacity-90">Delete</button>
+        <a href="{% url 'academics:classes' %}" class="btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

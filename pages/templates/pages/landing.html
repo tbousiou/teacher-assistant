@@ -1,0 +1,50 @@
+{% extends "pages/base_public.html" %}
+
+{% block title %}Teacher Assistant{% endblock %}
+
+{% block content %}
+    <main class="relative overflow-hidden py-20">
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-56 bg-linear-to-r from-accent-100 via-app-bg to-app-bg"></div>
+        <section class="container-shell relative">
+            <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+                <div>
+                    <p class="mb-4 inline-flex rounded-full border border-stroke bg-surface px-3 py-1 text-sm font-semibold text-ink-600">Built for teachers</p>
+                    <h1 class="text-4xl font-semibold leading-tight sm:text-5xl">Manage classes, students, gradebook, and notes in one calm workspace.</h1>
+                    <p class="mt-5 max-w-xl text-xl text-ink-600">Teacher Assistant helps you plan lessons, track grades, and keep context-rich student notes without spreadsheet chaos.</p>
+                    <div class="mt-8 flex flex-wrap gap-3">
+                        <a href="{% url 'login' %}" class="btn-primary">Sign In</a>
+                        <a href="#features" class="btn-secondary">Explore Features</a>
+                    </div>
+                </div>
+                <div class="rounded-3xl border border-stroke bg-surface p-6 shadow-sm">
+                    <h2 class="text-2xl font-semibold">What you can organize</h2>
+                    <ul class="mt-4 space-y-3 text-ink-600">
+                        <li><span class="font-semibold text-ink-900">Classes:</span> sections, schedules, and enrollment.</li>
+                        <li><span class="font-semibold text-ink-900">Students:</span> profiles, guardians, and notes.</li>
+                        <li><span class="font-semibold text-ink-900">Gradebook:</span> assignments, scores, and progress.</li>
+                        <li><span class="font-semibold text-ink-900">Insights:</span> clear performance snapshots.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="container-shell mt-20 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            <article class="feature-card">
+                <h3 class="text-xl font-semibold">Class Management</h3>
+                <p class="mt-2 text-ink-600">Keep sections, periods, and rosters aligned in one place.</p>
+            </article>
+            <article class="feature-card">
+                <h3 class="text-xl font-semibold">Student Records</h3>
+                <p class="mt-2 text-ink-600">Track profiles, contacts, and note history per student.</p>
+            </article>
+            <article class="feature-card">
+                <h3 class="text-xl font-semibold">Gradebook</h3>
+                <p class="mt-2 text-ink-600">Capture assessments and monitor performance over time.</p>
+            </article>
+            <article class="feature-card">
+                <h3 class="text-xl font-semibold">Secure by Default</h3>
+                <p class="mt-2 text-ink-600">Role-aware access and teacher-focused workflows from day one.</p>
+            </article>
+        </section>
+    </main>
+{% endblock %}

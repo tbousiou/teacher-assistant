@@ -1,0 +1,21 @@
+{% extends "pages/base_public.html" %}
+
+{% block title %}Dashboard | Teacher Assistant{% endblock %}
+
+{% block content %}
+<main class="min-h-screen bg-app-bg py-16">
+    <section class="container-shell">
+        <div class="rounded-2xl border border-stroke bg-surface p-8 shadow-sm">
+            <h1 class="text-3xl font-semibold">Welcome, {{ request.user.get_short_name|default:request.user.username }}</h1>
+            <p class="mt-2 text-ink-600">Your teacher dashboard. Classes, students, gradebook, and notes will live here.</p>
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+                <form action="{% url 'logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-primary">Sign Out</button>
+                </form>
+                <a href="{% url 'pages:landing' %}" class="btn-secondary">Public Home</a>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}
